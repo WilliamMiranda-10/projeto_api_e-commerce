@@ -15,7 +15,20 @@ class PurchasesController {
     }
   }
 
-  
+  async getPurchasesId(req, res) {
+    try {
+      const { purchaseId } = req.params;
+      const userId = req.user.id;
+
+      const result = await new PurchasesRepository().getPurchasesId(
+        purchaseId,
+        userId
+      );
+
+      res.status(200).json(result);
+    } catch (error) {}
+  }
+
   async create(req, res) {
     try {
       const { purchases_date, delivery_address, products } = req.body;

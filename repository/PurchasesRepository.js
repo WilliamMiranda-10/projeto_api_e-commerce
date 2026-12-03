@@ -26,7 +26,16 @@ GROUP BY
     purchases.delivery_address;`;
 
     const result = await pool.query(queryText, [id]);
-   
+
+    return result.rows;
+  }
+
+  async getPurchasesId(purchaseId, userId) {
+    const queryText = "SELECT * FROM purchases WHERE id = $1 AND user_id= $2";
+
+    const result = await pool.query(queryText, [purchaseId, userId]);
+    console.log(result);
+
     return result.rows;
   }
 

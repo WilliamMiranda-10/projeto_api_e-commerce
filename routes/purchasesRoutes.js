@@ -13,6 +13,12 @@ router.get(
   purchasesContoller.getAllPurchases.bind(purchasesContoller)
 );
 
+router.get(
+  "/:id",
+  authMiddlewares,
+  purchasesContoller.getPurchasesId.bind(purchasesContoller)
+);
+
 router.post(
   "/",
   authMiddlewares,
