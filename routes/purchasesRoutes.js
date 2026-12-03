@@ -8,7 +8,7 @@ const router = Router();
 const purchasesContoller = new PurchasesController();
 
 router.get(
-  "/:id",
+  "/",
   authMiddlewares,
   purchasesContoller.getAllPurchases.bind(purchasesContoller)
 );

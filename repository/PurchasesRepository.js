@@ -4,9 +4,29 @@ import pool from "./db.js";
 
 class PurchasesRepository {
   async getAllPurchases(id) {
-    const queryText = `SELECT * FROM purchases WHERE id = $1 `;
+    const queryText = `SELECT
+    purchases.id AS purchase_id,
+    purchases.purchases_date,
+    purchases.delivery_address,
+    JSON_AGG(
+        JSON_BUILD_OBJECT(
+            'name', products.name,
+            'quantity', purchasesproducts.product_amount
+        )
+    ) AS products
+FROM purchases
+INNER JOIN purchasesproducts
+    ON purchases.id = purchasesproducts.purchases_id
+INNER JOIN products
+    ON products.id = purchasesproducts.products_id
+WHERE purchases.user_id = $1
+GROUP BY
+    purchases.id,
+    purchases.purchases_date,
+    purchases.delivery_address;`;
 
     const result = await pool.query(queryText, [id]);
+   
     return result.rows;
   }
 

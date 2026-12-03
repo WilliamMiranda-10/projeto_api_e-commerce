@@ -3,18 +3,19 @@ import PurchasesRepository from "../repository/PurchasesRepository.js";
 class PurchasesController {
   async getAllPurchases(req, res) {
     try {
-      const { id } = req.params;
-
-      if (id !== req.user.id) {
-        res.status(403).json({ message: "Acesso negado!" });
-      }
-
+      const id = req.user.id;
       const result = await new PurchasesRepository().getAllPurchases(id);
 
       return res.status(200).json(result);
-    } catch (error) {}
+    } catch (error) {
+      console.error(error);
+      return res
+        .status(error.statusCode || 500)
+        .json({ error: error.message || "Erro interno do servidor" });
+    }
   }
 
+  
   async create(req, res) {
     try {
       const { purchases_date, delivery_address, products } = req.body;
