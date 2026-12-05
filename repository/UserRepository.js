@@ -5,61 +5,37 @@ class UserRepository extends BaseRepository {
   async create(data) {
     const client = await pool.connect();
 
-    const queryText = `
+    const query = `
     INSERT INTO users (name, email, password_hash) values ($1, $2, $3) 
     RETURNING  id ,name, email, created_at, updated_at`;
 
     const values = [data.name, data.email, data.passwordHash];
 
-    const result = await client.query(queryText, values);
+    const result = await client.query(query, values);
 
     return result.rows;
   }
 
-  async findAll() {}
+  async findById(id) {
+    const client = await pool.connect();
 
-  async getAll() {
-    const result = await super.getAll("users", [
-      "id",
-      "name",
-      "surname",
-      "email",
-    ]);
-    return result;
+    const query =
+      "SELECT  id ,name, email, created_at, updated_at FROM users WHERE id = $1";
+
+    const result = await client.query(query, id);
+
+    return result.rows;
   }
 
-  async getById(id) {
-    const result = await super.getById(
-      "users",
-      ["id", "name", "surname", "email"],
-      id
-    );
-    return result;
-  }
+  async findByEmail(email) {
+    const client = await pool.connect();
 
-  async insertInto(valuesArray) {
-    const result = await super.insertInto(
-      "users",
-      ["name", "surname", "email", "password"],
-      valuesArray,
-      ["id", "name", "surname", "email"]
-    );
-    return result;
-  }
+    const query = `SELECT id, name, email, password_hash FROM users WHERE email = $1`;
 
-  async update(body, id) {
-    const result = await super.update("users", body, id, [
-      "id",
-      "name",
-      "surname",
-      "email",
-    ]);
-    return result;
-  }
+    const values = [email];
+    const result = await client.query(query, values);
 
-  async delete(id) {
-    const result = await super.delete("users", id);
-    return result;
+    return result.rows[0] || null;
   }
 }
 

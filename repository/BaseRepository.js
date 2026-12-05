@@ -3,6 +3,20 @@ import { validateDatabaseIdentifiers } from "../utils/validateDatabaseIdentifier
 import pool from "./db.js";
 
 class BaseRepository {
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   async getAll(table, columnsArray) {
     validateDatabaseIdentifiers(table, columnsArray);
 

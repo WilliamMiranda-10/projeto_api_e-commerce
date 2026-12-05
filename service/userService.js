@@ -1,8 +1,15 @@
 import { hashPassword } from "../utils/hashPassword.js";
 import UserRepository from "../repository/UserRepository.js";
+import AppError from "../errors/AppError.js";
 
 class UserService {
   async createUser(data) {
+    const existingUser = await new UserRepository().findByEmail(data.email);
+
+    if (existingUser) {
+      throw new AppError("Email ja cadastrado.", 409);
+    }
+
     const passwordHash = await hashPassword(data.password);
 
     return await new UserRepository().create({
@@ -11,8 +18,10 @@ class UserService {
       passwordHash,
     });
   }
+
+  async getUserById(id) {
+    return;
+  }
 }
 
-
-
-export default UserService
+export default UserService;

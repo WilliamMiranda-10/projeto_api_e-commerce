@@ -4,51 +4,14 @@ import AppError from "../errors/AppError.js";
 import UserService from "../service/userService.js";
 
 class UserController {
-  async getAll(req, res) {
+  async create(req, res) {
     try {
-      const result = await new UserRepository().getAll();
-
-      return res.status(200).json(result);
-    } catch (error) {
-      return res
-        .status(error.statusCode || 500)
-        .json({ error: error.message || "Erro interno do servidor" });
-    }
-  }
-
-  async getById(req, res) {
-    try {
-      const { id } = req.params;
-
-      if (id !== req.user.id) {
-        return res.status(403).json({ message: "Acesso negado!" });
-      }
-
-      const result = await new UserRepository().getById(id);
-
-      if (!result) {
-        throw new AppError("Usuário não encontrado.", 404);
-      }
-
-      return res.status(200).json(result);
-    } catch (error) {
-      return res
-        .status(error.statusCode || 500)
-        .json({ error: error.message || "Erro interno do servidor" });
-    }
-  }
-
-  async create(req, res, next) {
-    try {
-      const user = await new UserService().createUser(req.body)
+      const user = await new UserService().createUser(req.body);
 
       return res
         .status(201)
         .json({ message: "Usuário criado com sucesso!", user: user });
     } catch (error) {
-      if (error.code === "23505") {
-        return res.status(409).json({ message: "E-mail já cadastrado." });
-      }
       return res
         .status(error.statusCode || 500)
         .json({ error: error.message || "Erro interno do servidor" });
@@ -57,7 +20,7 @@ class UserController {
 
 
 
-
+  
   async updateUser(req, res) {
     try {
       const { body } = req;
