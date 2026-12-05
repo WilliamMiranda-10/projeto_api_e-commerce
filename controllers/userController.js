@@ -1,6 +1,7 @@
 import { hashPassword } from "../utils/hashPassword.js";
 import UserRepository from "../repository/UserRepository.js";
 import AppError from "../errors/AppError.js";
+import UserService from "../service/userService.js";
 
 class UserController {
   async getAll(req, res) {
@@ -37,36 +38,13 @@ class UserController {
     }
   }
 
-  async createUser(req, res) {
+  async create(req, res, next) {
     try {
-      const { name, surname, email, password } = req.body;
-
-      if (!name || !surname || !email || !password) {
-        throw new AppError("Preencha todos os campos corretamente!", 400);
-      }
-      if (!email.includes("@")) {
-        throw new AppError("Email inválido.");
-      }
-
-      if (password.length < 6) {
-        throw new AppError("A senha deve ter pelo menos 6 caracteres.");
-      }
-
-      const passwordHash = await hashPassword(password);
-      const userData = {
-        name,
-        surname,
-        email,
-        password: passwordHash,
-      };
-
-      const valuesArray = Object.values(userData);
-
-      const result = await new UserRepository().insertInto(valuesArray);
+      const user = await new UserService().createUser(req.body)
 
       return res
         .status(201)
-        .json({ message: "Usuário criado com sucesso!", user: result });
+        .json({ message: "Usuário criado com sucesso!", user: user });
     } catch (error) {
       if (error.code === "23505") {
         return res.status(409).json({ message: "E-mail já cadastrado." });
@@ -76,6 +54,9 @@ class UserController {
         .json({ error: error.message || "Erro interno do servidor" });
     }
   }
+
+
+
 
   async updateUser(req, res) {
     try {

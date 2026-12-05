@@ -18,9 +18,9 @@ router.get(
 
 router.post(
   "/",
-  authMiddlewares,
-  validateSchema(createUserSchema),
-  userController.createUser.bind(userController)
+  // authMiddlewares,
+  // validateSchema(createUserSchema),
+  userController.create.bind(userController)
 );
 
 router.put(

@@ -21,6 +21,10 @@ class BaseRepository {
     return results;
   }
 
+
+  //55555555555555555555
+
+
   async insertInto(table, columnsArray, valuesArray, returningColumns = ["*"]) {
     if (columnsArray.length === 0) {
       throw new Error("É necessário informar pelo menos uma coluna.");
