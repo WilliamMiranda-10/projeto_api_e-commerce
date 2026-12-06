@@ -20,7 +20,13 @@ class UserService {
   }
 
   async getUserById(id) {
-    return;
+    const user = await new UserRepository().findById(id);
+
+    if (!user) {
+      throw new AppError("Usuário não encontrado.", 404);
+    }
+
+    return user;
   }
 }
 

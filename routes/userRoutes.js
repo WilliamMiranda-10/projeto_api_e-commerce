@@ -8,11 +8,16 @@ const router = Router();
 
 const userController = new UserController();
 
-
 router.post(
   "/",
-  // validateSchema(createUserSchema),
+  validateSchema(createUserSchema),
   userController.create.bind(userController)
+);
+
+router.get(
+  "/:id",
+  authMiddlewares,
+  userController.getById.bind(userController)
 );
 
 router.put(

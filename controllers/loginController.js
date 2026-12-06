@@ -6,7 +6,7 @@ export async function login(req, res) {
   const { email, password } = req.body;
 
   const result = await pool.query(
-    "SELECT id, email, password FROM users WHERE email = $1",
+    "SELECT id, email, password_hash FROM users WHERE email = $1",
     [email]
   );
 
@@ -18,14 +18,14 @@ export async function login(req, res) {
     return res.status(401).json({ message: "Email ou senha inválidas!" });
   }
 
-
   const user = result.rows[0];
   
-  const validatePassword = await comparePassword(password, user.password);
+
+  const validatePassword = await comparePassword(password, user.password_hash);
   // se nao for valida retorna um erro
   if (!validatePassword) {
     res.status(401).json({ erro: "Senha inválida." });
-    return
+    return;
   }
   //chamar function gerarToken e passa email e id
   const token = gerarToken({

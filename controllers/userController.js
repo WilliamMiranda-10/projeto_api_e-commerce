@@ -18,9 +18,28 @@ class UserController {
     }
   }
 
+  async getById(req, res) {
+    try {
+      const { id } = req.params;
 
+      if (id !== req.user.id) {
+        throw new AppError("Acesso negado.", 403);
+      }
 
-  
+      const user = await new UserService().getUserById(id);
+
+      return res.status(200).json(user);
+    } catch (error) {
+      return res
+        .status(error.statusCode || 500)
+        .json({ error: error.message || "Erro interno no servidor" });
+    }
+  }
+
+  //112
+
+  //112
+
   async updateUser(req, res) {
     try {
       const { body } = req;
