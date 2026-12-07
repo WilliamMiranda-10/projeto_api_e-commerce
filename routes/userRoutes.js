@@ -24,7 +24,7 @@ router.put(
   "/:id",
   authMiddlewares,
   validateSchema(updateUserSchema),
-  userController.updateUser.bind(userController)
+  userController.update.bind(userController)
 );
 
 router.delete(

@@ -40,7 +40,7 @@ class UserController {
 
   //112
 
-  async updateUser(req, res) {
+  async update(req, res) {
     try {
       const { body } = req;
       const { id } = req.params;
@@ -56,24 +56,17 @@ class UserController {
       }
 
       if ("password" in userData) {
-        const passwordHash = await hashPassword(userData.password);
+        userData.password_hash = await hashPassword(userData.password);
 
-        userData.password = passwordHash;
+        delete userData.password;
       }
 
-      const result = await new UserRepository().update(userData, id);
+      const result = await new UserService().updateUser(id, userData);
 
       return res
         .status(200)
         .json({ message: "Usuário atualizado com sucesso.", user: result });
     } catch (error) {
-      if (error.code === "23505") {
-        return res.status(409).json({
-          message:
-            "Não foi possível atualizar: este e-mail já está cadastrado para outro usuário.",
-        });
-      }
-
       return res
         .status(error.statusCode || 500)
         .json({ error: error.message || "Erro interno do servidor" });

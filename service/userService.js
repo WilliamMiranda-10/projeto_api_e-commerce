@@ -28,6 +28,16 @@ class UserService {
 
     return user;
   }
+
+  async updateUser(id, data) {
+    const existingUser = await new UserRepository().findByEmail(data.email);
+
+    if (existingUser) {
+      throw new AppError("Email ja cadastrado.", 409);
+    }
+
+    return await new UserRepository().update(id, data);
+  }
 }
 
 export default UserService;
