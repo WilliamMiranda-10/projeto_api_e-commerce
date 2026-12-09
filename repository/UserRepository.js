@@ -33,7 +33,14 @@ class UserRepository extends BaseRepository {
   }
 
   async update(id, data) {
-    const columns = Object.keys(data);
+
+    const columnMap = {
+      name: "name",
+      email: "email",
+      passwordHash:"password_hash"
+    }
+
+    const columns = Object.keys(data).map((key)=> columnMap[key]);
     const values = Object.values(data);
 
     const setQuery = columns

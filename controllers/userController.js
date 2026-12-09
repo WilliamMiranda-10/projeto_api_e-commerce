@@ -52,7 +52,7 @@ class UserController {
 
       return res
         .status(200)
-        .json({ message: "Usuário atualizado com sucesso.", user });
+        .json({ message: "Usuário atualizado com sucesso!", user });
     } catch (error) {
       return res
         .status(error.statusCode || 500)

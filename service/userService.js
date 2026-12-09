@@ -48,14 +48,12 @@ class UserService {
 
     const updateData = {... data}
 
-
-
     if (updateData.password) {
-      data.password_hash = await hashPassword(data.password);
-      delete data.password;
+      updateData.passwordHash = await hashPassword(updateData.password);
+      delete updateData.password;
     }
 
-    return await new UserRepository().update(id, data);
+    return await userRepository.update(id, updateData);
   }
 }
 
