@@ -40,8 +40,7 @@ class UserRepository extends BaseRepository {
       .map((col, index) => `${col} = $${index + 1}`)
       .join(", ");
 
-    console.log(setQuery);
-    const query = `UPDATE users SET ${setQuery} WHERE id = $${
+    const query = `UPDATE users SET ${setQuery}, updated_at = NOW() WHERE id = $${
       columns.length + 1
     } RETURNING id ,name, email, created_at, updated_at`;
 
@@ -54,4 +53,3 @@ class UserRepository extends BaseRepository {
 }
 
 export default UserRepository;
-

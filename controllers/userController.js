@@ -42,30 +42,17 @@ class UserController {
 
   async update(req, res) {
     try {
-      const { body } = req;
       const { id } = req.params;
 
       if (id !== req.user.id) {
-        return res.status(403).json({ message: "Acesso negado!" });
+        throw new AppError("Acesso negado.", 403);
       }
 
-      const userData = { ...body };
-
-      if ("password" in userData && userData.password.trim() === "") {
-        throw new AppError("A senha não pode estar vazia.", 400);
-      }
-
-      if ("password" in userData) {
-        userData.password_hash = await hashPassword(userData.password);
-
-        delete userData.password;
-      }
-
-      const result = await new UserService().updateUser(id, userData);
+      const user = await new UserService().updateUser(id, req.body);
 
       return res
         .status(200)
-        .json({ message: "Usuário atualizado com sucesso.", user: result });
+        .json({ message: "Usuário atualizado com sucesso.", user });
     } catch (error) {
       return res
         .status(error.statusCode || 500)

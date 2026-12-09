@@ -30,10 +30,29 @@ class UserService {
   }
 
   async updateUser(id, data) {
-    const existingUser = await new UserRepository().findByEmail(data.email);
+    const userRepository = new UserRepository();
 
-    if (existingUser) {
-      throw new AppError("Email ja cadastrado.", 409);
+    const user = await userRepository.findById(id);
+
+    if (!user) {
+      throw new AppError("Usuário não encontrado.", 404);
+    }
+
+    if (data.email && data.email !== user.email) {
+      const existingUser = await userRepository.findByEmail(data.email);
+
+      if (existingUser) {
+        throw new AppError("E-mail já cadastrado.", 409);
+      }
+    }
+
+    const updateData = {... data}
+
+
+
+    if (updateData.password) {
+      data.password_hash = await hashPassword(data.password);
+      delete data.password;
     }
 
     return await new UserRepository().update(id, data);
