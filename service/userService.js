@@ -46,7 +46,7 @@ class UserService {
       }
     }
 
-    const updateData = {... data}
+    const updateData = { ...data };
 
     if (updateData.password) {
       updateData.passwordHash = await hashPassword(updateData.password);
@@ -54,6 +54,18 @@ class UserService {
     }
 
     return await userRepository.update(id, updateData);
+  }
+
+  async deleteUser(id) {
+    const userRepository = new UserRepository();
+
+    const user = await userRepository.findById(id);
+
+    if (!user) {
+      throw new AppError("Usuário não encontrado.", 404);
+    }
+
+    return await userRepository.delete(id);
   }
 }
 

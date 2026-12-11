@@ -33,14 +33,13 @@ class UserRepository extends BaseRepository {
   }
 
   async update(id, data) {
-
     const columnMap = {
       name: "name",
       email: "email",
-      passwordHash:"password_hash"
-    }
+      passwordHash: "password_hash",
+    };
 
-    const columns = Object.keys(data).map((key)=> columnMap[key]);
+    const columns = Object.keys(data).map((key) => columnMap[key]);
     const values = Object.values(data);
 
     const setQuery = columns
@@ -56,6 +55,12 @@ class UserRepository extends BaseRepository {
     const result = await pool.query(query, values);
 
     return result.rows[0];
+  }
+
+  async delete(id) {
+    const query = "DELETE FROM users WHERE id = $1";
+
+    await pool.query(query, [id]);
   }
 }
 

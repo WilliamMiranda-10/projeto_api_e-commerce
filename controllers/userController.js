@@ -64,7 +64,7 @@ class UserController {
         throw new AppError("Acesso negado.", 403)
       }
 
-      await new UserRepository().delete(id);
+      await new UserService().deleteUser(id);
 
       return res.status(200).json({ message: "Usuário excluído com sucesso." });
     } catch (error) {
