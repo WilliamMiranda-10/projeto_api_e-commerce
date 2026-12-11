@@ -1,5 +1,3 @@
-import { hashPassword } from "../utils/hashPassword.js";
-import UserRepository from "../repository/UserRepository.js";
 import AppError from "../errors/AppError.js";
 import UserService from "../service/userService.js";
 
@@ -61,7 +59,7 @@ class UserController {
       const { id } = req.params;
 
       if (id !== req.user.id) {
-        throw new AppError("Acesso negado.", 403)
+        throw new AppError("Acesso negado.", 403);
       }
 
       await new UserService().deleteUser(id);

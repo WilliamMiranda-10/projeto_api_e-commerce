@@ -1,7 +1,6 @@
-import BaseRepository from "./BaseRepository.js";
 import pool from "./db.js";
 
-class UserRepository extends BaseRepository {
+class UserRepository {
   async create(data) {
     const query = `
     INSERT INTO users (name, email, password_hash) values ($1, $2, $3) 

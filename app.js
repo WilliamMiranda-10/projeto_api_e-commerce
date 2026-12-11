@@ -4,7 +4,7 @@ import userRouter from "./routes/userRoutes.js";
 import productRouter from "./routes/productRoutes.js";
 import purchaseRouter from "./routes/purchasesRoutes.js";
 import { authMiddlewares } from "./middlewares/authMiddleware.js";
-import loginRouter from "./routes/loginRoutes.js";
+import loginRouter from "./routes/loginRouter.js";
 
 const app = express();
 app.use(express.json());
@@ -17,6 +17,7 @@ app.use("/profile", authMiddlewares, (req, res) => {
     user: req.user,
   });
 });
+
 app.use("/", loginRouter);
 
 const port = 3000;
