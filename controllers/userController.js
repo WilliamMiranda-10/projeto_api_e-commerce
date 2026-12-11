@@ -36,10 +36,6 @@ class UserController {
     }
   }
 
-  //112
-
-  //112
-
   async update(req, res) {
     try {
       const { id } = req.params;
@@ -60,12 +56,12 @@ class UserController {
     }
   }
 
-  async deleteUser(req, res) {
+  async delete(req, res) {
     try {
       const { id } = req.params;
 
       if (id !== req.user.id) {
-        return res.status(403).json({ message: "Acesso negado!" });
+        throw new AppError("Acesso negado.", 403)
       }
 
       await new UserRepository().delete(id);

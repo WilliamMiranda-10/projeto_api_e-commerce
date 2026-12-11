@@ -30,7 +30,7 @@ router.put(
 router.delete(
   "/:id",
   authMiddlewares,
-  userController.deleteUser.bind(userController)
+  userController.delete.bind(userController)
 );
 
 export default router;
