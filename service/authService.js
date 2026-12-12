@@ -1,12 +1,13 @@
 import AppError from "../errors/AppError.js";
 import UserRepository from "../repository/UserRepository.js";
 import { comparePassword } from "../utils/hashPassword.js";
+import { gerarToken } from "../utils/jwt.js";
 
 class AuthService {
   async login(data) {
     const userRepository = new UserRepository();
 
-    const user = userRepository.findByEmail(data.email);
+    const user = await userRepository.findByEmail(data.email);
 
     if (!user) {
       throw new AppError("Usuário não encontrado.", 404);
