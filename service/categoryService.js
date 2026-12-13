@@ -1,0 +1,18 @@
+import AppError from "../errors/AppError.js";
+import CategoryRepository from "../repository/categoryRepository.js";
+
+class CategoryService {
+  async createCategory(data) {
+    const categoryRepository = new CategoryRepository();
+
+    const existingCategory = await categoryRepository.findByName(data.name);
+
+    if (existingCategory) {
+      throw new AppError("Categoria já cadastrada.", 409);
+    }
+
+    return await categoryRepository.create(data);
+  }
+}
+
+export default CategoryService;
