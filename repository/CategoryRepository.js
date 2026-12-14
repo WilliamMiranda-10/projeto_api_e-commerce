@@ -15,7 +15,7 @@ class CategoryRepository {
   async findByName(name) {
     const query = `SELECT id, name, description FROM categories WHERE name = $1`;
 
-    const values = [name]
+    const values = [name];
     const result = await pool.query(query, values);
 
     return result.rows[0] || null;
@@ -23,4 +23,3 @@ class CategoryRepository {
 }
 
 export default CategoryRepository;
-
