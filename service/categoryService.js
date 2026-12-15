@@ -29,7 +29,7 @@ class CategoryService {
       throw new AppError("Categoria não encontrada.", 404);
     }
 
-    return category
+    return category;
   }
 }
 

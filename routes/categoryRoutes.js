@@ -1,5 +1,8 @@
 import { Router } from "express";
-import { createCategorySchema } from "../schemas/categorySchema.js";
+import {
+  categoryIdSchema,
+  createCategorySchema,
+} from "../schemas/categorySchema.js";
 import CategoryController from "../controllers/categoryController.js";
 import validateSchema from "../middlewares/validateSchema.js";
 
@@ -15,6 +18,10 @@ router.post(
 
 router.get("/", categoryController.findAll.bind(categoryController));
 
-router.get("/:id", categoryController.findById.bind(categoryController));
+router.get(
+  "/:id",
+  validateSchema(categoryIdSchema, "params"),
+  categoryController.findById.bind(categoryController)
+);
 
 export default router;

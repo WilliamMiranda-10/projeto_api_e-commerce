@@ -34,6 +34,8 @@ class CategoryController {
     try {
       const { id } = req.params;
 
+      
+
       const categoryService = new CategoryService();
 
       const category = await categoryService.findCategoryById(id);
