@@ -13,7 +13,8 @@ class CategoryRepository {
   }
 
   async findByName(name) {
-    const query = `SELECT id, name, description FROM categories WHERE name = $1`;
+    const query =
+      "SELECT id, name, description FROM categories WHERE name = $1";
 
     const values = [name];
     const result = await pool.query(query, values);
@@ -27,6 +28,14 @@ class CategoryRepository {
     const result = await pool.query(query);
 
     return result.rows;
+  }
+
+  async findById(id) {
+    const query = "SELECT id, name, description FROM categories WHERE id = $1";
+
+    const result = await pool.query(query, [id]);
+
+    return result.rows[0] || null;
   }
 }
 

@@ -19,6 +19,18 @@ class CategoryService {
 
     return categoryRepository.findAllCategory();
   }
+
+  async findCategoryById(id) {
+    const categoryRepository = new CategoryRepository();
+
+    const category = await categoryRepository.findById(id);
+
+    if (!category) {
+      throw new AppError("Categoria não encontrada.", 404);
+    }
+
+    return category
+  }
 }
 
 export default CategoryService;

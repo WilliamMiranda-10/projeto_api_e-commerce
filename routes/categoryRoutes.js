@@ -15,4 +15,6 @@ router.post(
 
 router.get("/", categoryController.findAll.bind(categoryController));
 
+router.get("/:id", categoryController.findById.bind(categoryController));
+
 export default router;
