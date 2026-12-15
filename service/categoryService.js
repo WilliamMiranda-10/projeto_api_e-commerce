@@ -13,6 +13,12 @@ class CategoryService {
 
     return await categoryRepository.create(data);
   }
+
+  async findAll() {
+    const categoryRepository = new CategoryRepository();
+
+    return categoryRepository.findAllCategory();
+  }
 }
 
 export default CategoryService;

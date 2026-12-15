@@ -20,6 +20,14 @@ class CategoryRepository {
 
     return result.rows[0] || null;
   }
+
+  async findAllCategory() {
+    const query = "SELECT id, name, description FROM categories";
+
+    const result = await pool.query(query);
+
+    return result.rows;
+  }
 }
 
 export default CategoryRepository;

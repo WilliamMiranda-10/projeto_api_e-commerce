@@ -13,6 +13,6 @@ router.post(
   categoryController.create.bind(categoryController)
 );
 
+router.get("/", categoryController.findAll.bind(categoryController));
 
-export default router
-
+export default router;

@@ -3,7 +3,9 @@ import CategoryService from "../service/categoryService.js";
 class CategoryController {
   async create(req, res) {
     try {
-      const category = await new CategoryService().createCategory(req.body);
+      const categoryService = new CategoryService();
+
+      const category = await categoryService.createCategory(req.body);
 
       res
         .status(201)
@@ -14,8 +16,20 @@ class CategoryController {
         .json({ error: error.message || "Erro interno do servidor" });
     }
   }
+
+  async findAll(req, res) {
+    try {
+      const categoryService = new CategoryService();
+      const categories = await categoryService.findAll();
+
+      res.status(200).json(categories);
+    } catch (error) {
+      return res
+        .status(error.statusCode || 500)
+        .json({ error: error.message || "Erro interno do servidor" });
+    }
+  }
 }
 
-export default CategoryController
-
+export default CategoryController;
 
