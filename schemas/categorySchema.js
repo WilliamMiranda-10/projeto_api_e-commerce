@@ -1,5 +1,5 @@
 import z from "zod";
-import AppError from "../errors/AppError.js";
+
 
 export const createCategorySchema = z.object({
   name: z
@@ -9,17 +9,17 @@ export const createCategorySchema = z.object({
           ? "O nome da categoria é obrigatório."
           : "O nome da categoria dever ser um texto.",
     })
-    .min(1, "O nome da categoria deve ter pelo menos 2 caracteres."),
+    .min(2, "O nome da categoria deve ter pelo menos 2 caracteres."),
 
   description: z.string().optional(),
-});
+}).strip()
 
 export const updateCategorySchema = createCategorySchema
   .partial()
   .refine(
     (data) => Object.keys(data).length > 0,
     "Preencha pelo menos um campo para atualizar."
-  );
+  ).strip();
 
 
 

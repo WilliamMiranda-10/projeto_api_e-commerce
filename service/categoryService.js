@@ -35,10 +35,17 @@ class CategoryService {
   async updateCategory(id, data) {
     const categoryRepository = new CategoryRepository();
 
-    const existingCategory = await categoryRepository.findById(id);
+    const category = await categoryRepository.findById(id);
 
-    if (!existingCategory) {
+    if (!category) {
       throw new AppError("Categoria não encontrada.", 404);
+    }
+
+    if ("name" in data) {
+      const existingCategory = await categoryRepository.findByName(data.name);
+      if (existingCategory) {
+        throw new AppError("Categoria já cadastrada.", 409);
+      }
     }
 
     return await categoryRepository.update(id, data);

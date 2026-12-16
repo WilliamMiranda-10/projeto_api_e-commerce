@@ -34,7 +34,7 @@ class CategoryRepository {
     const query = "SELECT id, name, description FROM categories WHERE id = $1";
 
     const result = await pool.query(query, [id]);
-    console.log(result.rows[0]);
+
     return result.rows[0] || null;
   }
 
