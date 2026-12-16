@@ -2,6 +2,7 @@ import { Router } from "express";
 import {
   categoryIdSchema,
   createCategorySchema,
+  updateCategorySchema,
 } from "../schemas/categorySchema.js";
 import CategoryController from "../controllers/categoryController.js";
 import validateSchema from "../middlewares/validateSchema.js";
@@ -22,6 +23,13 @@ router.get(
   "/:id",
   validateSchema(categoryIdSchema, "params"),
   categoryController.findById.bind(categoryController)
+);
+
+router.patch(
+  "/:id",
+  validateSchema(categoryIdSchema, "params"),
+  validateSchema(updateCategorySchema),
+  categoryController.update.bind(categoryController)
 );
 
 export default router;

@@ -31,6 +31,18 @@ class CategoryService {
 
     return category;
   }
+
+  async updateCategory(id, data) {
+    const categoryRepository = new CategoryRepository();
+
+    const existingCategory = await categoryRepository.findById(id);
+
+    if (!existingCategory) {
+      throw new AppError("Categoria não encontrada.", 404);
+    }
+
+    return await categoryRepository.update(id, data);
+  }
 }
 
 export default CategoryService;

@@ -34,8 +34,29 @@ class CategoryRepository {
     const query = "SELECT id, name, description FROM categories WHERE id = $1";
 
     const result = await pool.query(query, [id]);
-
+    console.log(result.rows[0]);
     return result.rows[0] || null;
+  }
+
+  async update(id, data) {
+    const columnMap = { name: "name", description: "description" };
+
+    const columns = Object.keys(data).map((key) => columnMap[key]);
+    const values = Object.values(data);
+
+    const setQuery = columns
+      .map((col, index) => `${col} = $${index + 1}`)
+      .join(", ");
+
+    const query = `UPDATE categories SET ${setQuery} WHERE id = $${
+      columns.length + 1
+    } RETURNING id, name, description`;
+
+    values.push(id);
+
+    const result = await pool.query(query, values);
+
+    return result.rows[0];
   }
 }
 

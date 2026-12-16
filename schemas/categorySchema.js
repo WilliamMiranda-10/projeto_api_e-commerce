@@ -1,4 +1,5 @@
 import z from "zod";
+import AppError from "../errors/AppError.js";
 
 export const createCategorySchema = z.object({
   name: z
@@ -12,6 +13,15 @@ export const createCategorySchema = z.object({
 
   description: z.string().optional(),
 });
+
+export const updateCategorySchema = createCategorySchema
+  .partial()
+  .refine(
+    (data) => Object.keys(data).length > 0,
+    "Preencha pelo menos um campo para atualizar."
+  );
+
+
 
 export const categoryIdSchema = z.object({
   id: z.uuid("O ID da categoria deve ser um UUID válido."),

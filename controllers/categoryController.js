@@ -34,13 +34,27 @@ class CategoryController {
     try {
       const { id } = req.params;
 
-      
-
       const categoryService = new CategoryService();
 
       const category = await categoryService.findCategoryById(id);
 
       res.status(200).json(category);
+    } catch (error) {
+      return res
+        .status(error.statusCode || 500)
+        .json({ error: error.message || "Erro interno do servidor" });
+    }
+  }
+
+  async update(req, res) {
+    try {
+      const { id } = req.params;
+
+      const categoryService = new CategoryService();
+
+      const category = await categoryService.updateCategory(id, req.body);
+
+      return res.status(200).json(category);
     } catch (error) {
       return res
         .status(error.statusCode || 500)
