@@ -43,12 +43,24 @@ class CategoryService {
 
     if (Object.hasOwn(data, "name") && data.name !== category.name) {
       const existingCategory = await categoryRepository.findByName(data.name);
-      
+
       if (existingCategory && existingCategory.id !== category.id) {
         throw new AppError("Categoria já cadastrada.", 409);
       }
     }
     return await categoryRepository.update(id, data);
+  }
+
+  async deleteCategories(id) {
+    const categoryRepository = new CategoryRepository();
+
+    const category = await categoryRepository.findById(id);
+
+    if (!category) {
+      throw new AppError("Categoria não encontrada.", 404);
+    }
+
+    return await categoryRepository.delete(id);
   }
 }
 

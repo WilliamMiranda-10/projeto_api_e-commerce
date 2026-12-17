@@ -32,4 +32,10 @@ router.patch(
   categoryController.update.bind(categoryController)
 );
 
+router.delete(
+  "/:id",
+  validateSchema(categoryIdSchema, "params"),
+  categoryController.delete.bind(categoryController)
+);
+
 export default router;

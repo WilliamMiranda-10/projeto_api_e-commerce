@@ -58,6 +58,12 @@ class CategoryRepository {
 
     return result.rows[0];
   }
+
+  async delete(id) {
+    const query = "DELETE FROM categories WHERE id = $1";
+    
+    await pool.query(query, [id]);
+  }
 }
 
 export default CategoryRepository;

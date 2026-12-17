@@ -61,6 +61,22 @@ class CategoryController {
         .json({ error: error.message || "Erro interno do servidor" });
     }
   }
+
+  async delete(req, res) {
+    try {
+      const { id } = req.params;
+
+      const categoryService = new CategoryService();
+
+      await categoryService.deleteCategories(id);
+
+      res.status(200).json({ message: "Usuário excluído com sucesso." });
+    } catch (error) {
+      return res
+        .status(error.statusCode || 500)
+        .json({ error: error.message || "Erro interno do servidor" });
+    }
+  }
 }
 
 export default CategoryController;
