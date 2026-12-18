@@ -68,10 +68,13 @@ class CategoryController {
 
       const categoryService = new CategoryService();
 
-      await categoryService.deleteCategories(id);
+      await categoryService.deleteCategory(id);
 
-      res.status(200).json({ message: "Usuário excluído com sucesso." });
+      res.status(200).json({ message: "Categoria excluído com sucesso." });
     } catch (error) {
+      if(error.code === "23503"){
+        
+      }
       return res
         .status(error.statusCode || 500)
         .json({ error: error.message || "Erro interno do servidor" });

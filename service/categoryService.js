@@ -51,7 +51,7 @@ class CategoryService {
     return await categoryRepository.update(id, data);
   }
 
-  async deleteCategories(id) {
+  async deleteCategory(id) {
     const categoryRepository = new CategoryRepository();
 
     const category = await categoryRepository.findById(id);
@@ -60,7 +60,18 @@ class CategoryService {
       throw new AppError("Categoria não encontrada.", 404);
     }
 
-    return await categoryRepository.delete(id);
+    try {
+      await categoryRepository.delete(id);
+    } catch (error) {
+      if (error.code === "23503") {
+        throw new AppError(
+          "Não é possível excluir uma categoria associada a produtos",
+          409
+        );
+      }
+
+      throw error;
+    }
   }
 }
 
